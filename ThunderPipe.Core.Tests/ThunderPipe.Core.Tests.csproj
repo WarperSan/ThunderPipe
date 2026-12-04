@@ -6,6 +6,7 @@
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
 		<RootNamespace>ThunderPipe.Core.Tests</RootNamespace>
+		<DefineConstants>$(DefineConstants);XUNIT_NULLABLE</DefineConstants>
 	</PropertyGroup>
 
 	<!-- Dependencies -->
