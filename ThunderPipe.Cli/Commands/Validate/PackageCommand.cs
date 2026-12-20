@@ -24,7 +24,7 @@ internal sealed class PackageCommand : AsyncCommand<PackageSettings>
 	}
 
 	/// <inheritdoc />
-	protected override async Task<int> ExecuteAsync(
+	public override async Task<int> ExecuteAsync(
 		CommandContext context,
 		PackageSettings settings,
 		CancellationToken cancellationToken
