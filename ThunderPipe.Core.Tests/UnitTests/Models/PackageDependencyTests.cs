@@ -1,58 +1,91 @@
 using ThunderPipe.Core.Models;
+using ThunderPipe.Core.Tests.Data;
+using ThunderPipe.Core.Tests.Infrastructure;
 
 namespace ThunderPipe.Core.Tests.UnitTests.Models;
 
+[Trait(TestTraits.CATEGORY_NAME, TestTraits.CATEGORY_MODEL)]
 public class PackageDependencyTests
 {
 	[Theory]
-	[InlineData("tristanmcpherson-R2API-5.0.5")]
-	[InlineData("rob-Belmont-1.0.8")]
-	[InlineData("Rune580-Risk_Of_Options-2.8.5")]
-	public void IsValid_WhenValid_ReturnTrue(string dependencyString)
+	[MemberData(
+		nameof(PackageDependencyTestData.ValidDependencies),
+		MemberType = typeof(PackageDependencyTestData)
+	)]
+	public void IsValid_WhenValid_ReturnTrue(Team team, PackageName name, PackageVersion version)
 	{
-		var packageDependency = new PackageDependency(dependencyString);
+		var packageDependency = new PackageDependency(team, name, version);
+
 		Assert.True(packageDependency.IsValid());
 	}
 
 	[Theory]
-	[InlineData("MrKixcat-Altered-Moons-2.0.1")]
-	[InlineData("rob-Belmont-uwu-2.0.1")]
-	public void IsValid_WhenInvalid_ReturnFalse(string dependencyString)
+	[MemberData(
+		nameof(PackageDependencyTestData.InvalidDependencies),
+		MemberType = typeof(PackageDependencyTestData)
+	)]
+	public void IsValid_WhenInvalid_ReturnFalse(Team team, PackageName name, PackageVersion version)
 	{
-		var packageDependency = new PackageDependency(dependencyString);
+		var packageDependency = new PackageDependency(team, name, version);
 		Assert.False(packageDependency.IsValid());
 	}
 
 	[Theory]
-	[InlineData("MrKixcat-AlteredMoons-2.0.1", "MrKixcat", "AlteredMoons", "2.0.1")]
-	[InlineData("notnotnotswipez-MoreCompany-1.12.0", "notnotnotswipez", "MoreCompany", "1.12.0")]
-	public void ctor_WhenIsComplete_ReturnParts(
-		string dependencyString,
-		string @namespace,
-		string name,
-		string version
-	)
+	[MemberData(
+		nameof(PackageDependencyTestData.TooFewParts),
+		MemberType = typeof(PackageDependencyTestData)
+	)]
+	public void TryParse_WhenTooFewParts_ReturnFalse(string dependencyString)
 	{
-		var packageDependency = new PackageDependency(dependencyString);
+		var success = PackageDependency.TryParse(dependencyString, out var packageDependency);
 
-		Assert.True(packageDependency.IsValid());
-		Assert.Equal(@namespace, packageDependency.Team);
-		Assert.Equal(name, packageDependency.Name);
-		Assert.Equal(version, packageDependency.Version);
+		Assert.False(success);
+		Assert.Null(packageDependency);
 	}
 
 	[Theory]
-	[InlineData("")]
-	[InlineData("RugbugRedfern--5.0.0")]
-	[InlineData("-ReservedItemSlotCore-")]
-	[InlineData("sunnobunnoYippeeMod1.2.4")]
-	public void ctor_WhenIsInvalid_ReturnEmpties(string dependencyString)
+	[MemberData(
+		nameof(PackageDependencyTestData.TooManyParts),
+		MemberType = typeof(PackageDependencyTestData)
+	)]
+	public void TryParse_WhenTooManyParts_ReturnFalse(string dependencyString)
 	{
-		var packageDependency = new PackageDependency(dependencyString);
+		var success = PackageDependency.TryParse(dependencyString, out var packageDependency);
 
-		Assert.False(packageDependency.IsValid());
-		Assert.Equal(string.Empty, packageDependency.Team);
-		Assert.Equal(string.Empty, packageDependency.Name);
-		Assert.Equal(string.Empty, packageDependency.Version);
+		Assert.False(success);
+		Assert.Null(packageDependency);
+	}
+
+	[Fact]
+	public void TryParse_WhenEmptyTeam_ReturnFalse()
+	{
+		const string DEPENDENCY_STRING = "-GaleModManager-1.23.3";
+
+		var success = PackageDependency.TryParse(DEPENDENCY_STRING, out var packageDependency);
+
+		Assert.False(success);
+		Assert.Null(packageDependency);
+	}
+
+	[Fact]
+	public void TryParse_WhenEmptyName_ReturnFalse()
+	{
+		const string DEPENDENCY_STRING = "Kesomannen--1.23.3";
+
+		var success = PackageDependency.TryParse(DEPENDENCY_STRING, out var packageDependency);
+
+		Assert.False(success);
+		Assert.Null(packageDependency);
+	}
+
+	[Fact]
+	public void TryParse_WhenEmptyVersion_ReturnFalse()
+	{
+		const string DEPENDENCY_STRING = "Kesomannen-GaleModManager-";
+
+		var success = PackageDependency.TryParse(DEPENDENCY_STRING, out var packageDependency);
+
+		Assert.False(success);
+		Assert.Null(packageDependency);
 	}
 }

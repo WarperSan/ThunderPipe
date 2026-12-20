@@ -2,9 +2,11 @@ using System.Net;
 using System.Text;
 using Newtonsoft.Json;
 using ThunderPipe.Core.DTOs;
+using ThunderPipe.Core.Tests.Infrastructure;
 
 namespace ThunderPipe.Core.Tests.UnitTests.Models;
 
+[Trait(TestTraits.CATEGORY_NAME, TestTraits.CATEGORY_MODEL)]
 public class ResponseTests
 {
 	private static HttpResponseMessage CreateMessage(HttpStatusCode status, object content)
@@ -106,8 +108,7 @@ public class ResponseTests
 		Assert.NotEmpty(response.Errors);
 		Assert.Contains(Response<Product>.GLOBAL_ERRORS, response.Errors);
 
-		foreach (var error in errors)
-			Assert.Contains(error, response.Errors[Response<Product>.GLOBAL_ERRORS]);
+		Assert.Contains(errors, response.Errors[Response<Product>.GLOBAL_ERRORS]);
 	}
 
 	[Fact]
@@ -271,5 +272,27 @@ public class ResponseTests
 			);
 			Response<Product>.CreateResponse(rawResponse, content);
 		});
+	}
+
+	[Fact]
+	public async Task IsSuccess_WhenFalse_EnsureNullData()
+	{
+		var expectedProduct = new Product
+		{
+			Id = 10,
+			Name = "ABC",
+			Price = 9.99m,
+		};
+
+		var rawResponse = CreateMessage(HttpStatusCode.BadRequest, expectedProduct);
+
+		var content = await rawResponse.Content.ReadAsStringAsync(
+			TestContext.Current.CancellationToken
+		);
+
+		var response = Response<Product>.CreateResponse(rawResponse, content);
+
+		Assert.False(response.IsSuccess);
+		Assert.Null(response.Data);
 	}
 }

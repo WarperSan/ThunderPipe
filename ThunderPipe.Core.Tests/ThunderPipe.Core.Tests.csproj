@@ -5,26 +5,32 @@
 		<UseAppHost>true</UseAppHost>
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
-		<RootNamespace>ThunderPipe.Tests</RootNamespace>
+		<RootNamespace>ThunderPipe.Core.Tests</RootNamespace>
+		<DefineConstants>$(DefineConstants);XUNIT_NULLABLE</DefineConstants>
 	</PropertyGroup>
 
 	<!-- Dependencies -->
 	<ItemGroup>
 		<ProjectReference Include="../ThunderPipe.Core/ThunderPipe.Core.csproj" />
 
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
-		<PackageReference Include="Moq" Version="4.20.72" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+		<PackageReference Include="Moq" Version="4.21.0" />
 		<PackageReference Include="RichardSzalay.MockHttp" Version="7.1.0" />
-		<PackageReference Include="xunit.v3" Version="4.0.1" />
-		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.0">
+
+		<!-- Enables partial class Assert extensions -->
+		<PackageReference Include="xunit.analyzers" Version="1.22.0" />
+		<PackageReference Include="xunit.v3.assert.source" Version="4.0.3" />
+		<PackageReference Include="xunit.v3.core" Version="4.0.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="coverlet.collector" Version="10.0.1">
+
+		<PackageReference Include="coverlet.collector" Version="10.1.1">
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="coverlet.MTP" Version="10.0.1" />
+		<PackageReference Include="coverlet.MTP" Version="10.1.1" />
 	</ItemGroup>
 
 	<!-- Test Properties -->
