@@ -19,7 +19,7 @@ internal sealed class LatestVersionCommand : AsyncCommand<Settings.Fetch.LatestV
 	}
 
 	/// <inheritdoc />
-	protected override async Task<int> ExecuteAsync(
+	public override async Task<int> ExecuteAsync(
 		CommandContext context,
 		Settings.Fetch.LatestVersionSettings settings,
 		CancellationToken cancellationToken
