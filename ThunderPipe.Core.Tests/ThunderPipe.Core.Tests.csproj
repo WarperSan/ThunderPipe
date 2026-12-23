@@ -18,7 +18,7 @@
 		<PackageReference Include="RichardSzalay.MockHttp" Version="7.1.0" />
 
 		<!-- Enables partial class Assert extensions -->
-		<PackageReference Include="xunit.analyzers" Version="1.22.0" />
+		<PackageReference Include="xunit.analyzers" Version="2.4.0" />
 		<PackageReference Include="xunit.v3.assert.source" Version="4.0.3" />
 		<PackageReference Include="xunit.v3.core" Version="4.0.3" />
 		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
